@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="drawable" name="ic_qs_5g" id="0x7f020000" />
+    <public type="drawable" name="ic_qs_data" id="0x7f020001" />
+    <public type="drawable" name="ic_qs_sim1" id="0x7f020002" />
+    <public type="drawable" name="ic_qs_sim2" id="0x7f020003" />
+    <public type="string" name="app_name" id="0x7f030000" />
+    <public type="string" name="tile_label" id="0x7f030001" />
+    <public type="string" name="data_tile_label" id="0x7f030002" />
+    <public type="string" name="sim1_label" id="0x7f030003" />
+    <public type="string" name="sim2_label" id="0x7f030004" />
+</resources>
