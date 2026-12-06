@@ -1,0 +1,26 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: HSNqwkiQKP5mqRf3dEq4OTabKpg28NSWT7hTWr0xgyA=
+
+Name: assets/rish_shizuku.dex
+SHA-256-Digest: 0ZnDJew9d6xnfh2ZhWN0IvAMOZChp51gCB7EEA0jLYg=
+
+Name: classes.dex
+SHA-256-Digest: Jbf5Sq87kgFPjUnVgjl3qWKKOZ+ElEnwNBrsLNFaS7g=
+
+Name: res/drawable/ic_qs_5g.xml
+SHA-256-Digest: RTa5TJ4wMDOiZ7gmDl2hd89agwXT6wBh9ebnuMtKinM=
+
+Name: res/drawable/ic_qs_data.xml
+SHA-256-Digest: FNs1nygbKsQu+cx3lyHGAWf7Sc25m8AMUOAvwG9bhhk=
+
+Name: res/drawable/ic_qs_sim1.xml
+SHA-256-Digest: ApVp6wUoMABzlRQBGIrzF4h2jv/9mJng2ghQeA5mfl4=
+
+Name: res/drawable/ic_qs_sim2.xml
+SHA-256-Digest: nC5+kBT8tn2iv6fBj+jFxGp27rvA0Ec79Di4Hd6RPXM=
+
+Name: resources.arsc
+SHA-256-Digest: AXaYkCMhmbZnQ1OCS2niFJ6+aJoChd2xNW/ufPswtX0=
+

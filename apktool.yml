@@ -1,0 +1,22 @@
+version: 3.0.3-dirty
+apkFileName: FiveGTile.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 24
+  targetSdkVersion: 28
+versionInfo:
+  versionCode: 5
+  versionName: 1.4
+resourcesInfo:
+  packageId: 127
+  keepRawValues: true
+doNotCompress:
+- arsc
+- dex
+- AndroidManifest.xml
+- res/drawable/ic_qs_5g.xml
+- res/drawable/ic_qs_data.xml
+- res/drawable/ic_qs_sim1.xml
+- res/drawable/ic_qs_sim2.xml

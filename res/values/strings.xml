@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">5G Toggle</string>
+    <string name="tile_label">5G</string>
+    <string name="data_tile_label">Mobile data</string>
+    <string name="sim1_label">SIM 1</string>
+    <string name="sim2_label">SIM 2</string>
+</resources>
