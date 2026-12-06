@@ -1,0 +1,5 @@
+build/
+*.apk
+*.keystore
+.original/
+.DS_Store

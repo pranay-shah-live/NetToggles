@@ -13,7 +13,6 @@
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x0
-    oem.intents.shichoco = null
 .end annotation
 
 
