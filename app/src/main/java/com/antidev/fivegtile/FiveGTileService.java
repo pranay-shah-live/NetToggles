@@ -4,6 +4,8 @@ import android.content.ComponentName;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Icon;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
@@ -30,9 +32,32 @@ public class FiveGTileService extends TileService {
     @Override // android.service.quicksettings.TileService
     public void onStartListening() {
         super.onStartListening();
-        boolean z = read5GStateFast();
-        this.prefs.edit().putBoolean(KEY_5G, z).apply();
-        updateTileUi(z);
+        final boolean cached = read5GStateFast();
+        updateTileUi(cached);
+        if (!this.isExecuting.get()) {
+            TileExecutor.execute(new Runnable() { // from class: com.antidev.fivegtile.FiveGTileService.2
+                @Override // java.lang.Runnable
+                public void run() {
+                    try {
+                        String out = RishHelper.exec(FiveGTileService.this, "cmd phone get-allowed-network-types-for-users -s 0");
+                        if (out != null && !out.trim().isEmpty()) {
+                            final boolean actual = out.contains(FiveGTileService.MASK_5G) || out.contains("NR");
+                            if (actual != cached) {
+                                FiveGTileService.this.prefs.edit().putBoolean(FiveGTileService.KEY_5G, actual).apply();
+                                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        FiveGTileService.this.updateTileUi(actual);
+                                    }
+                                });
+                            }
+                        }
+                    } catch (Exception e) {
+                        Log.w(FiveGTileService.TAG, "Failed to sync 5G state", e);
+                    }
+                }
+            });
+        }
     }
 
     @Override // android.service.quicksettings.TileService
@@ -66,17 +91,6 @@ public class FiveGTileService extends TileService {
     }
 
     private boolean read5GStateFast() {
-        if (Build.VERSION.SDK_INT >= 31) {
-            try {
-                TelephonyManager tm = (TelephonyManager) getSystemService(TELEPHONY_SERVICE);
-                if (tm != null) {
-                    long allowed = tm.getAllowedNetworkTypesForReason(TelephonyManager.ALLOWED_NETWORK_TYPES_REASON_USER);
-                    return (allowed & TelephonyManager.NETWORK_TYPE_BITMASK_NR) != 0;
-                }
-            } catch (Exception e) {
-                Log.w(TAG, "Failed to read allowed network types", e);
-            }
-        }
         return this.prefs != null && this.prefs.getBoolean(KEY_5G, false);
     }
 
