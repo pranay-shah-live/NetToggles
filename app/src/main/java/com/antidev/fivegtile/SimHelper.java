@@ -14,7 +14,7 @@ public class SimHelper {
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:14:0x001f -> B:16:0x0018). Please report as a decompilation issue!!! */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:15:0x0022 -> B:16:0x0018). Please report as a decompilation issue!!! */
     public static int getSubId(Context context, int i) {
-        int subscriptionId;
+        int subscriptionId = i == 0 ? cachedSubId0 : cachedSubId1;
         SubscriptionInfo activeSubscriptionInfoForSimSlotIndex;
         try {
             SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
@@ -29,6 +29,7 @@ public class SimHelper {
                 subscriptionId = i == 0 ? cachedSubId0 : cachedSubId1;
             }
         } catch (Exception e) {
+            Log.w(TAG, "Failed to resolve subId for slot " + i, e);
         }
         return subscriptionId;
     }

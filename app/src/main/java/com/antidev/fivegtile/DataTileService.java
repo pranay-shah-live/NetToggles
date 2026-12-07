@@ -128,6 +128,7 @@ public class DataTileService extends TileService {
             }
             return this.prefs != null && this.prefs.getBoolean(KEY_DATA, true);
         } catch (Exception e2) {
+            return this.prefs != null && this.prefs.getBoolean(KEY_DATA, true);
         }
     }
 

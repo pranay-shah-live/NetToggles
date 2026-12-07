@@ -1,11 +1,7 @@
-build/
-*.apk
+*.jks
 *.keystore
-smali/
-src_java/
-original/
-.DS_Store
-.classpath
-.project
-.settings/
 local.properties
+.gradle/
+build/
+app/build/
+.nettoggle/

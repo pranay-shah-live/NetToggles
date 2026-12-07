@@ -80,16 +80,12 @@ public abstract class BaseSimTileService extends TileService {
                 } finally {
                     BaseSimTileService.this.isExecuting.set(false);
                     try {
-                        TileService.requestListeningState(BaseSimTileService.this, new ComponentName(BaseSimTileService.this, getClass()));
+                        TileService.requestListeningState(BaseSimTileService.this, new ComponentName(BaseSimTileService.this, BaseSimTileService.this.getClass()));
                     } catch (Exception e2) {
                     }
                 }
             }
         });
-    }
-
-    private boolean getSavedState() {
-        return this.prefs != null && this.prefs.getBoolean(getPrefKey(), true);
     }
 
     private boolean isAirplaneModeOn() {
