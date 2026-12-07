@@ -7,6 +7,7 @@ import android.os.Build;
 import android.provider.Settings;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
+import android.telephony.TelephonyManager;
 import android.util.Log;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -65,12 +66,16 @@ public class FiveGTileService extends TileService {
     }
 
     private boolean read5GStateFast() {
-        try {
-            String string = Settings.Global.getString(getContentResolver(), "preferred_network_mode");
-            if (string != null && !string.isEmpty()) {
-                return Integer.parseInt(string.split(",")[0].trim()) >= 23;
+        if (Build.VERSION.SDK_INT >= 31) {
+            try {
+                TelephonyManager tm = (TelephonyManager) getSystemService(TELEPHONY_SERVICE);
+                if (tm != null) {
+                    long allowed = tm.getAllowedNetworkTypesForReason(TelephonyManager.ALLOWED_NETWORK_TYPES_REASON_USER);
+                    return (allowed & TelephonyManager.NETWORK_TYPE_BITMASK_NR) != 0;
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to read allowed network types", e);
             }
-        } catch (Exception e) {
         }
         return this.prefs != null && this.prefs.getBoolean(KEY_5G, false);
     }
