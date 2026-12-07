@@ -1,7 +1,12 @@
 package com.antidev.fivegtile;
 
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.ServiceConnection;
+import android.content.pm.PackageManager;
+import android.os.IBinder;
 import android.util.Log;
+import rikka.shizuku.Shizuku;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -13,6 +18,44 @@ import java.util.concurrent.TimeUnit;
 public class RishHelper {
     private static final long DEFAULT_TIMEOUT_MS = 3500;
     private static final String TAG = "RishHelper";
+    private static volatile IShellService shellService;
+    private static volatile boolean bindingInProgress = false;
+
+    private static synchronized void bindUserService(Context context) {
+        if (bindingInProgress || (shellService != null && shellService.asBinder().isBinderAlive())) {
+            return;
+        }
+        try {
+            if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            bindingInProgress = true;
+            Shizuku.UserServiceArgs args = new Shizuku.UserServiceArgs(
+                    new ComponentName(context.getPackageName(), ShellUserService.class.getName()))
+                    .daemon(false)
+                    .processNameSuffix("shizuku_shell")
+                    .debuggable(false)
+                    .version(1);
+            Shizuku.bindUserService(args, new ServiceConnection() {
+                @Override
+                public void onServiceConnected(ComponentName name, IBinder service) {
+                    shellService = IShellService.Stub.asInterface(service);
+                    bindingInProgress = false;
+                    Log.i(TAG, "Shizuku UserService connected");
+                }
+
+                @Override
+                public void onServiceDisconnected(ComponentName name) {
+                    shellService = null;
+                    bindingInProgress = false;
+                    Log.i(TAG, "Shizuku UserService disconnected");
+                }
+            });
+        } catch (Exception e) {
+            bindingInProgress = false;
+            Log.w(TAG, "Failed to bind Shizuku UserService", e);
+        }
+    }
 
     public static synchronized File ensureRishDex(Context context) {
         File file;
@@ -47,6 +90,17 @@ public class RishHelper {
     }
 
     public static String exec(Context context, String str) {
+        IShellService svc = shellService;
+        if (svc != null && svc.asBinder().isBinderAlive()) {
+            try {
+                return svc.exec(str);
+            } catch (Exception e) {
+                Log.w(TAG, "UserService exec failed, falling back to rish", e);
+                shellService = null;
+            }
+        } else {
+            bindUserService(context);
+        }
         return exec(context, str, DEFAULT_TIMEOUT_MS);
     }
 
