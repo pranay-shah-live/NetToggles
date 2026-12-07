@@ -80,13 +80,13 @@ public class RishHelper {
                 }
                 return sb.toString().trim();
             } catch (Exception e) {
-                e = e;
+                Log.e(TAG, "exec failed: " + str, e);
             }
         } catch (Exception e2) {
-            e = e2;
             processStart = null;
+            Log.e(TAG, "exec failed: " + str, e2);
+            return null;
         }
-        Log.e(TAG, "exec failed: " + str, e);
         if (processStart == null) {
             return null;
         }
