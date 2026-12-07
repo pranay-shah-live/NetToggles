@@ -34,7 +34,8 @@ public class DataSimTileService extends TileService {
             public void run() {
                 try {
                     int targetSubId = SimHelper.getSubId(DataSimTileService.this, targetSlot);
-                    RishHelper.exec(DataSimTileService.this, "cmd phone set-default-data-sub-id " + targetSubId);
+                    String res = RishHelper.exec(DataSimTileService.this, "set-default-data-sub-id " + targetSubId);
+                    Log.i(TAG, "Switched default data SIM to slot=" + targetSlot + " subId=" + targetSubId + " res=" + res);
                 } catch (Exception e) {
                     Log.e(TAG, "Failed to switch default data SIM", e);
                 } finally {
