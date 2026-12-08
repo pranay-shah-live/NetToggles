@@ -35,6 +35,7 @@ public class DataSimTileService extends TileService {
                 try {
                     int targetSubId = SimHelper.getSubId(DataSimTileService.this, targetSlot);
                     String res = RishHelper.exec(DataSimTileService.this, "set-default-data-sub-id " + targetSubId);
+                    RishHelper.exec(DataSimTileService.this, "svc data enable");
                     Log.i(TAG, "Switched default data SIM to slot=" + targetSlot + " subId=" + targetSubId + " res=" + res);
                 } catch (Exception e) {
                     Log.e(TAG, "Failed to switch default data SIM", e);
@@ -60,7 +61,7 @@ public class DataSimTileService extends TileService {
         Tile qsTile = getQsTile();
         if (qsTile != null) {
             try {
-                qsTile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_data));
+                qsTile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_data_sim));
             } catch (Exception ignored) {
             }
             qsTile.setLabel("Data SIM");
