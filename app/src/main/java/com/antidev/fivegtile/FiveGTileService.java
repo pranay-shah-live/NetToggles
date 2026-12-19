@@ -39,9 +39,9 @@ public class FiveGTileService extends TileService {
                 @Override // java.lang.Runnable
                 public void run() {
                     try {
-                        String out = RishHelper.exec(FiveGTileService.this, "cmd phone get-allowed-network-types-for-users -s 0");
-                        if (out != null && !out.trim().isEmpty()) {
-                            final boolean actual = out.contains(FiveGTileService.MASK_5G) || out.contains("NR");
+                        Boolean actualObj = WifiAutomationManager.query5GState(FiveGTileService.this);
+                        if (actualObj != null) {
+                            final boolean actual = actualObj;
                             if (actual != cached) {
                                 FiveGTileService.this.prefs.edit().putBoolean(FiveGTileService.KEY_5G, actual).apply();
                                 new Handler(Looper.getMainLooper()).post(new Runnable() {
@@ -75,8 +75,7 @@ public class FiveGTileService extends TileService {
             @Override // java.lang.Runnable
             public void run() {
                 try {
-                    String str = z ? FiveGTileService.MASK_5G : FiveGTileService.MASK_4G;
-                    RishHelper.exec(FiveGTileService.this, "cmd phone set-allowed-network-types-for-users -s 0 " + str + "; cmd phone set-allowed-network-types-for-users -s 1 " + str + " 2>/dev/null");
+                    RishHelper.exec(FiveGTileService.this, WifiAutomationManager.build5GCmd(FiveGTileService.this, z));
                 } catch (Exception e) {
                     Log.e(FiveGTileService.TAG, "Failed to toggle 5G", e);
                 } finally {
