@@ -10,8 +10,8 @@ android {
         applicationId 'com.antidev.fivegtile'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.4'
+        versionCode 2
+        versionName '1.5'
     }
 
     signingConfigs {
