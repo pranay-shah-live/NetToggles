@@ -273,17 +273,16 @@ public class WifiAutomationManager {
 
     public static String build5GCmd(Context context, boolean enable5G) {
         String mask = enable5G ? MASK_5G : MASK_4G;
-        int sub0 = SimHelper.getSubId(context, 0);
-        int sub1 = SimHelper.getSubId(context, 1);
-        return "cmd phone set-allowed-network-types-for-users -s " + sub0 + " " + mask
-                + "; cmd phone set-allowed-network-types-for-users -s " + sub1 + " " + mask + " 2>/dev/null";
+        return "cmd phone set-allowed-network-types-for-users -s 0 " + mask
+                + "; cmd phone set-allowed-network-types-for-users -s 1 " + mask + " 2>/dev/null";
     }
 
     public static Boolean query5GState(Context context) {
         int dataSlot = SimHelper.getDefaultDataSlot(context);
-        int dataSubId = SimHelper.getSubId(context, dataSlot);
-        String out = RishHelper.exec(context, "cmd phone get-allowed-network-types-for-users -s " + dataSubId);
-        if (out != null && !out.trim().isEmpty()) {
+        String out = RishHelper.exec(context, "cmd phone get-allowed-network-types-for-users -s " + dataSlot);
+        if (out != null && !out.trim().isEmpty()
+                && !out.contains("No valid subscription")
+                && !out.contains("not a valid SLOT_ID")) {
             return out.contains(MASK_5G) || out.contains("NR");
         }
         return null;

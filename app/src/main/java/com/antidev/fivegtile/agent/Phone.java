@@ -835,17 +835,18 @@ final class Phone {
                 return "SIM " + slot + " carries mobile data.";
             case "5g_on":
             case "5g_off": {
-                String bits = Env.sh("cmd phone get-allowed-network-types-for-users -s " + sub);
-                return setFiveG(slot, sub, action.equals("5g_on"), bits);
+                int slotIndex = slot - 1;
+                String bits = Env.sh("cmd phone get-allowed-network-types-for-users -s " + slotIndex);
+                return setFiveG(slot, slotIndex, action.equals("5g_on"), bits);
             }
             default:
                 throw new Agent.Fail("Unknown SIM action " + action);
         }
     }
 
-    private static String setFiveG(int slot, int sub, boolean on, String current) throws Exception {
+    private static String setFiveG(int slot, int slotIndex, boolean on, String current) throws Exception {
         String mask = on ? MASK_5G : MASK_4G;
-        Env.sh("cmd phone set-allowed-network-types-for-users -s " + sub + " " + mask);
+        Env.sh("cmd phone set-allowed-network-types-for-users -s " + slotIndex + " " + mask);
         return "5G " + (on ? "on" : "off") + " for SIM " + slot + " (was " + current + ").";
     }
 }
