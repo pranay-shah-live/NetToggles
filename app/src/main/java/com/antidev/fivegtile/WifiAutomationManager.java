@@ -234,13 +234,24 @@ public class WifiAutomationManager {
         StringBuilder cmd = new StringBuilder();
         appendCmd(cmd, "svc data enable");
         editor.putBoolean(KEY_DATA, true);
-        appendCmd(cmd, build5GCmd(context, true));
         editor.putBoolean(KEY_5G, true);
         editor.apply();
 
         if (cmd.length() > 0) {
             RishHelper.exec(context, cmd.toString());
         }
+
+        // Apply 5G last, after SIM 2 and the data SIM have settled. The modem can reset
+        // the allowed network types when a SIM is enabled or becomes the data SIM, which
+        // left the connection on 4G. Re-apply once more after a short delay to be sure.
+        RishHelper.exec(context, build5GCmd(context, true));
+        try {
+            Thread.sleep(2000L);
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+        RishHelper.exec(context, build5GCmd(context, true));
+
         refreshTiles(context, Sim2TileService.class, DataTileService.class, FiveGTileService.class, DataSimTileService.class);
     }
 
